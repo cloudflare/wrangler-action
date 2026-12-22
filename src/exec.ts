@@ -31,6 +31,8 @@ export async function execShell(
 
 	try {
 		const promise = childProcessExec(command, {
+			// Node.js kills the command once it prints more than 1 MiB by default
+			maxBuffer: Infinity,
 			...options,
 		});
 
