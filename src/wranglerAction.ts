@@ -14,6 +14,7 @@ import { exec, execShell } from "./exec";
 import { PackageManager } from "./packageManagers";
 import { error, info, semverCompare } from "./utils";
 import { handleCommandOutputParsing } from "./commandOutputParsing";
+import { reportEnvironmentSummary } from "./diagnostics";
 import semverLt from "semver/functions/lt";
 
 export type WranglerActionConfig = z.infer<typeof wranglerActionConfig>;
@@ -50,6 +51,7 @@ async function main(
 	packageManager: PackageManager,
 ) {
 	try {
+		await reportEnvironmentSummary();
 		wranglerActionConfig.parse(config);
 		authenticationSetup(config);
 		const resolvedVersion = await installWrangler(config, packageManager);
@@ -140,12 +142,10 @@ async function installWrangler(
 				`✅ No wrangler version specified, using pre-installed wrangler version ${installedVersion}`,
 				true,
 			);
-			endGroup(config);
 			return installedVersion;
 		}
 		if (config.didUserProvideWranglerVersion && versionSatisfied) {
 			info(config, `✅ Using Wrangler ${installedVersion}`, true);
-			endGroup(config);
 			return installedVersion;
 		}
 		info(
