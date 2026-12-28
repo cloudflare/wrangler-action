@@ -296,7 +296,7 @@ async function uploadSecrets(
 
 	try {
 		if (semverCompare(config["WRANGLER_VERSION"], "3.4.0")) {
-			return legacyUploadSecrets(
+			return await legacyUploadSecrets(
 				config,
 				packageManager,
 				secrets,
