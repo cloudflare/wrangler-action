@@ -26,6 +26,9 @@ jobs:
       - name: Check Formatting
         run: npm run check
 
+      - name: Lint
+        run: npm run lint
+
       - name: Only build app
         uses: ./
         with:

@@ -25,9 +25,10 @@
 	"scripts": {
 		"build": "npx ncc build ./src/index.ts && mv ./dist/index.js ./dist/index.mjs",
 		"release": "./scripts/release.sh",
-		"test": "vitest",
-		"format": "prettier --write .",
-		"check": "prettier --check ."
+		"test": "vp test",
+		"format": "vp fmt .",
+		"check": "vp fmt --check .",
+		"lint": "vp lint"
 	},
 	"dependencies": {
 		"@actions/core": "^1.11.1",
@@ -38,6 +39,7 @@
 	"devDependencies": {
 		"@changesets/changelog-github": "^0.5.0",
 		"@changesets/cli": "^2.27.12",
+		"@cloudflare/oxlint-config": "^0.4.0",
 		"@cloudflare/workers-types": "^4.20241022.0",
 		"@types/mock-fs": "^4.13.4",
 		"@types/node": "^22.9.0",
@@ -46,12 +48,12 @@
 		"better-result": "^2.9.2",
 		"mock-fs": "^5.4.1",
 		"msw": "^2.6.4",
-		"prettier": "^3.3.3",
 		"semver": "^7.6.3",
 		"typescript": "^5.6.3",
-		"vitest": "^3.2.4"
+		"vite-plus": "1.12.0"
 	},
 	"overrides": {
-		"undici": "^6.23.1"
+		"undici": "^6.23.1",
+		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000"
 	}
 }
