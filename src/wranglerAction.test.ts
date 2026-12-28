@@ -177,7 +177,9 @@ describe("installWrangler", () => {
 			};
 		});
 		vi.spyOn(exec, "exec").mockImplementation(async (cmd, args) => {
-			if (cmd === "npm i") expect(args).toStrictEqual(["wrangler@4"]);
+			if (cmd === "npm i") {
+				expect(args).toStrictEqual(["wrangler@4"]);
+			}
 			return 0;
 		});
 		const resolvedVersion = await installWrangler(

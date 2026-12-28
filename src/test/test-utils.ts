@@ -1,4 +1,4 @@
-import { WranglerActionConfig } from "../wranglerAction";
+import type { WranglerActionConfig } from "../wranglerAction";
 
 export function getTestConfig({
 	config = {},

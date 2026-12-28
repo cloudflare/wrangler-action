@@ -10,7 +10,7 @@ import * as actionsGithub from "@actions/github";
 import { mockGithubDeployments } from "../test/mocks";
 import { getTestConfig } from "../test/test-utils";
 import mockfs from "mock-fs";
-import { readFile } from "fs/promises";
+import { readFile } from "node:fs/promises";
 
 // Keep the real implementation available after getOctokit is mocked below.
 const actualGetOctokit = actionsGithub.getOctokit;

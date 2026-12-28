@@ -6,13 +6,15 @@ import {
 	error as originalError,
 	warning as originalWarn,
 } from "@actions/core";
-import { WranglerActionConfig } from "./wranglerAction";
+import type { WranglerActionConfig } from "./wranglerAction";
 
 /**
  * A helper function to compare two semver versions. If the second arg is greater than the first arg, it returns true.
  */
 export function semverCompare(version1: string, version2: string) {
-	if (version2 === "latest") return true;
+	if (version2 === "latest") {
+		return true;
+	}
 
 	return semverGt(version2, version1);
 }
