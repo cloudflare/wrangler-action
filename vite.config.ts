@@ -1,7 +1,28 @@
 import cloudflare from "@cloudflare/oxlint-config/vite-plus";
 import { defineConfig } from "vite-plus";
 
+/** Marks license notices in `//` comments as `//!`, which the bundler keeps. */
+const keepLicenseComments = {
+	name: "keep-license-comments",
+	transform: (code: string) =>
+		code.replaceAll(/(?:^[ \t]*\/\/(?!!).*\n)+/gm, (comment) =>
+			/copyright|licen[cs]e/i.test(comment)
+				? comment.replaceAll(/^([ \t]*\/\/)/gm, "$1!")
+				: comment,
+		),
+};
+
 export default defineConfig({
+	// The action runs without an install, so `dist/index.mjs` contains everything.
+	pack: {
+		entry: "src/index.ts",
+		format: "esm",
+		platform: "node",
+		target: "node24",
+		dts: false,
+		deps: { alwaysBundle: [/./], onlyBundle: false },
+		plugins: [keepLicenseComments],
+	},
 	fmt: {
 		printWidth: 80,
 		singleQuote: false,

@@ -3,7 +3,9 @@
 set -euo pipefail
 
 # Compile the action and create the same generated commit that
-# build-and-tag-action previously created without changing main.
+# build-and-tag-action previously created without changing main. The build does
+# not report type errors, so check first.
+npm run check
 npm run build
 git add --force dist/index.mjs
 git commit --message "Automatic compilation"
