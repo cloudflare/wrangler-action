@@ -29,7 +29,8 @@ export default defineConfig({
 		semi: true,
 		useTabs: true,
 		sortPackageJson: false,
-		ignorePatterns: ["pnpm-lock.yaml"],
+		// `changeset version` writes code blocks that Oxfmt formats differently.
+		ignorePatterns: ["pnpm-lock.yaml", "**/CHANGELOG.md"],
 	},
 	lint: {
 		extends: [cloudflare],
