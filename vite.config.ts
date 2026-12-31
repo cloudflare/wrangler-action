@@ -13,9 +13,15 @@ export default defineConfig({
 	lint: {
 		extends: [cloudflare],
 		env: cloudflare.env,
+		jsPlugins: [
+			...(cloudflare.jsPlugins ?? []),
+			{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
+		],
 		// The fixtures are standalone projects with their own dependencies.
 		ignorePatterns: [...cloudflare.ignorePatterns, "src/test/fixtures/**"],
 		rules: {
+			"vite-plus/prefer-vite-plus-imports": "error",
+
 			// Style only. `catch (error)` would also shadow the `error` log helper.
 			"typescript/array-type": "off",
 			"unicorn/catch-error-name": "off",

@@ -23,11 +23,8 @@ jobs:
       - name: Unit Tests
         run: npm run test
 
-      - name: Check Formatting
+      - name: Check Formatting, Lint and Types
         run: npm run check
-
-      - name: Lint
-        run: npm run lint
 
       - name: Only build app
         uses: ./
