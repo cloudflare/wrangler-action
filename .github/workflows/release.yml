@@ -24,14 +24,14 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
+      - name: Setup Vite+ and Node.js
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
           node-version: "24"
-          cache: "npm"
+          run-install: false
 
       - name: Install modules
-        run: npm ci
+        run: vp install --frozen-lockfile
 
       - name: Create Version PR
         id: changesets

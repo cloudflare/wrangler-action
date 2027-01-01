@@ -1,6 +1,6 @@
 import * as core from "@actions/core";
 import * as exec from "@actions/exec";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 import {
 	installWrangler,
 	isExactSemver,
@@ -177,7 +177,9 @@ describe("installWrangler", () => {
 			};
 		});
 		vi.spyOn(exec, "exec").mockImplementation(async (cmd, args) => {
-			if (cmd === "npm i") expect(args).toStrictEqual(["wrangler@4"]);
+			if (cmd === "npm i") {
+				expect(args).toStrictEqual(["wrangler@4"]);
+			}
 			return 0;
 		});
 		const resolvedVersion = await installWrangler(
@@ -360,6 +362,31 @@ describe("uploadSecrets", () => {
 		await uploadSecrets(testConfig, testPackageManager);
 		expect(startGroup).toBeCalledWith("🔑 Uploading secrets...");
 		expect(endGroup).toHaveBeenCalledOnce();
+	});
+
+	it("WRANGLER_VERSION < 3.4.0 reports a failed secret upload inside the log group", async () => {
+		vi.stubEnv("FAKE_SECRET", "FAKE_VALUE");
+		const testConfig = getTestConfig({
+			config: {
+				WRANGLER_VERSION: "3.3.0",
+				didUserProvideWranglerVersion: true,
+				secrets: ["FAKE_SECRET"],
+			},
+		});
+		const events: string[] = [];
+		vi.spyOn(exec, "exec").mockImplementation(async () => {
+			await Promise.resolve();
+			events.push("exec");
+			throw new Error("wrangler secret put failed");
+		});
+		vi.spyOn(core, "endGroup").mockImplementation(() => {
+			events.push("endGroup");
+		});
+
+		await expect(
+			uploadSecrets(testConfig, testPackageManager),
+		).rejects.toThrowError("Failed to upload secrets.");
+		expect(events).toStrictEqual(["exec", "endGroup"]);
 	});
 
 	it("WRANGLER_VERSION < 3.60.0 uses wrangler secret:bulk", async () => {

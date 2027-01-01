@@ -1,4 +1,4 @@
-import { access, open, readdir } from "fs/promises";
+import { access, open, readdir } from "node:fs/promises";
 import { z } from "zod";
 
 const OutputEntryBase = z.object({

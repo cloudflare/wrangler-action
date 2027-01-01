@@ -11,7 +11,7 @@ import semverSatisfies from "semver/functions/satisfies";
 import semverValid from "semver/functions/valid";
 import { z } from "zod";
 import { exec, execShell } from "./exec";
-import { PackageManager } from "./packageManagers";
+import type { PackageManager } from "./packageManagers";
 import { error, info, semverCompare } from "./utils";
 import { handleCommandOutputParsing } from "./commandOutputParsing";
 import semverLt from "semver/functions/lt";
@@ -71,7 +71,9 @@ async function main(
 		);
 		info(resolvedConfig, "🏁 Wrangler Action completed", true);
 	} catch (err: unknown) {
-		err instanceof Error && error(config, err.message);
+		if (err instanceof Error) {
+			error(config, err.message);
+		}
 		setFailed("🚨 Action failed");
 	}
 }
@@ -113,7 +115,7 @@ async function installWrangler(
 	}
 
 	startGroup(config, "🔍 Checking for existing Wrangler installation");
-	let installedVersion = "";
+	let installedVersion: string;
 	let versionSatisfied = false;
 	try {
 		installedVersion = await resolveInstalledVersion(config, packageManager);
@@ -296,7 +298,7 @@ async function uploadSecrets(
 
 	try {
 		if (semverCompare(config["WRANGLER_VERSION"], "3.4.0")) {
-			return legacyUploadSecrets(
+			return await legacyUploadSecrets(
 				config,
 				packageManager,
 				secrets,
@@ -329,9 +331,11 @@ async function uploadSecrets(
 	} catch (err: unknown) {
 		if (err instanceof Error) {
 			error(config, err.message);
-			err.stack && debug(err.stack);
+			if (err.stack) {
+				debug(err.stack);
+			}
 		}
-		throw new Error(`Failed to upload secrets.`);
+		throw new Error(`Failed to upload secrets.`, { cause: err });
 	} finally {
 		endGroup(config);
 	}
@@ -354,7 +358,7 @@ async function wranglerCommands(
 			commands.push(deployCommand);
 		}
 
-		for (let command of commands) {
+		for (const command of commands) {
 			const args = [];
 
 			if (environment && !command.includes("--env")) {

@@ -1,6 +1,6 @@
 import * as core from "@actions/core";
 import mockfs from "mock-fs";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { handleCommandOutputParsing } from "./commandOutputParsing";
 import { getTestConfig } from "./test/test-utils";
 

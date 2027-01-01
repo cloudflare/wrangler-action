@@ -1,12 +1,12 @@
 import { summary } from "@actions/core";
 import { context, getOctokit } from "@actions/github";
-import { env } from "process";
+import { env } from "node:process";
 import { info, warn } from "../utils";
-import {
+import type {
 	OutputEntryPagesDeployment,
 	OutputEntryPreview,
 } from "../wranglerArtifactManager";
-import { WranglerActionConfig } from "../wranglerAction";
+import type { WranglerActionConfig } from "../wranglerAction";
 
 type Octokit = ReturnType<typeof getOctokit>;
 
@@ -111,7 +111,7 @@ export async function createGitHubDeploymentAndJobSummary(
 				}),
 				createJobSummary({
 					commitHash:
-						pagesArtifactFields.deployment_trigger.metadata.commit_hash.substring(
+						pagesArtifactFields.deployment_trigger.metadata.commit_hash.slice(
 							0,
 							8,
 						),

@@ -1,9 +1,10 @@
 import { getBooleanInput, getInput, getMultilineInput } from "@actions/core";
-import { tmpdir } from "os";
-import { join } from "path";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { getPackageManager } from "./packageManagers";
 import { checkWorkingDirectory } from "./utils";
-import { main, WranglerActionConfig } from "./wranglerAction";
+import { main } from "./wranglerAction";
+import type { WranglerActionConfig } from "./wranglerAction";
 
 const DEFAULT_WRANGLER_VERSION = "4";
 
@@ -33,4 +34,4 @@ const packageManager = getPackageManager(config.PACKAGE_MANAGER, {
 	workingDirectory: config.workingDirectory,
 });
 
-main(config, packageManager);
+void main(config, packageManager);

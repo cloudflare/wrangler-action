@@ -1,7 +1,5 @@
-import {
-	exec as _childProcessExec,
-	type ExecException,
-} from "node:child_process";
+import { exec as _childProcessExec } from "node:child_process";
+import type { ExecException } from "node:child_process";
 import { EOL } from "node:os";
 import { promisify } from "node:util";
 
@@ -46,7 +44,9 @@ export async function execShell(
 	} catch (err) {
 		if (isExecAsyncException(err)) {
 			process.stderr.write(err.stderr);
-			throw new Error(`Process failed with exit code ${err.code}`);
+			throw new Error(`Process failed with exit code ${err.code}`, {
+				cause: err,
+			});
 		}
 
 		throw err;

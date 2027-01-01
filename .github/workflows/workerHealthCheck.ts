@@ -1,6 +1,6 @@
 import { Result } from "better-result";
 
-async function workerHealthCheck(workerName) {
+async function workerHealthCheck(workerName: string) {
 	const url = `https://${workerName}.devprod-testing7928.workers.dev/secret-health-check`;
 
 	const response = await fetch(url);

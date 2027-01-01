@@ -1,7 +1,8 @@
 import { setOutput } from "@actions/core";
-import { info, WranglerActionConfig } from "./wranglerAction";
-import {
-	getOutputEntry,
+import { info } from "./wranglerAction";
+import type { WranglerActionConfig } from "./wranglerAction";
+import { getOutputEntry } from "./wranglerArtifactManager";
+import type {
 	OutputEntryDeployment,
 	OutputEntryPagesDeployment,
 	OutputEntryPreview,
