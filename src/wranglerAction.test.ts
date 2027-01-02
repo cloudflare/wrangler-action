@@ -470,6 +470,53 @@ describe("wranglerCommands", () => {
 		]);
 		expect(execSpy.mock.calls[1][1]).toEqual(["--env", "dev"]);
 	});
+
+	for (const command of ["deploy", "publish", "preview"]) {
+		it(`forwards empty and non-empty vars to ${command}`, async () => {
+			vi.stubEnv("EMPTY_VAR", "");
+			vi.stubEnv("NONEMPTY_VAR", "ready");
+			const execSpy = vi.spyOn(exec, "exec").mockClear().mockResolvedValue(0);
+			const config = getTestConfig({
+				config: {
+					COMMANDS: [command],
+					VARS: ["EMPTY_VAR", "NONEMPTY_VAR"],
+					GITHUB_TOKEN: "",
+					WRANGLER_OUTPUT_DIR: "/missing-output-dir",
+				},
+			});
+
+			try {
+				await wranglerCommands(config, testPackageManager);
+				expect(execSpy).toHaveBeenCalledExactlyOnceWith(
+					`npx wrangler ${command}`,
+					["--env", "dev", "--var", "EMPTY_VAR:", "NONEMPTY_VAR:ready"],
+					expect.any(Object),
+				);
+			} finally {
+				vi.unstubAllEnvs();
+			}
+		});
+	}
+
+	it("rejects an unset var before running Wrangler", async () => {
+		vi.stubEnv("UNSET_VAR", undefined);
+		const execSpy = vi.spyOn(exec, "exec").mockClear().mockResolvedValue(0);
+		const config = getTestConfig({
+			config: {
+				COMMANDS: ["deploy"],
+				VARS: ["UNSET_VAR"],
+			},
+		});
+
+		try {
+			await expect(
+				wranglerCommands(config, testPackageManager),
+			).rejects.toThrow("Value for var UNSET_VAR not found in environment.");
+			expect(execSpy).not.toHaveBeenCalled();
+		} finally {
+			vi.unstubAllEnvs();
+		}
+	});
 });
 
 describe("main", () => {
