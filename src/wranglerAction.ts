@@ -253,7 +253,7 @@ function getEnvVar(envVar: string) {
 	}
 
 	const value = process.env[envVar];
-	if (!value) {
+	if (value === undefined) {
 		throw new Error(`Value for var ${envVar} not found in environment.`);
 	}
 
